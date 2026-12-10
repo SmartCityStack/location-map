@@ -1,0 +1,36 @@
+{
+  "name": "@smartcitystack/location-map",
+  "version": "0.1.0",
+  "description": "Responsive Leaflet location map for Vue 3 dashboards",
+  "type": "module",
+  "main": "./dist/location-map.js",
+  "exports": {
+    ".": "./dist/location-map.js",
+    "./style.css": "./dist/location-map.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "leaflet": "^1.9.4",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.0",
+    "leaflet": "^1.9.4",
+    "vite": "^6.4.0",
+    "vue": "^3.5.47"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SmartCityStack/location-map.git"
+  }
+}
