@@ -22,6 +22,8 @@ Each marker has a unique string or numeric `id`, a `title` and a numeric `positi
 
 Clicking a marker or selecting it in the list opens a popup with directions links for Google Maps and Apple Maps. Both services receive the marker coordinates as the destination.
 
+Parking markers can provide `parking: { available, capacity }` with exact integer counts. The map shows a green and red availability bar in the location list and popup when the counts are valid and capacity is positive. Add the counts to `details` to display them as text alongside the bar.
+
 The map uses OpenStreetMap tiles by default. Set `tileUrl` and `tileAttribution` to configure another provider. Optional map props include `minZoom`, `maxZoom` and `bounds` in Leaflet latitude/longitude order. Set `searchable` to `false` to hide the search field. The `status` slot displays application loading or error messages next to the list.
 
 Vue 3.5 and Leaflet 1.9 are peer dependencies. Leaflet initializes after the component mounts in the browser.

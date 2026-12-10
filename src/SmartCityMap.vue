@@ -33,6 +33,8 @@
               <strong>{{ marker.title }}</strong>
               <small v-if="marker.description">{{ marker.description }}</small>
               <small v-for="(detail, index) in marker.details" :key="index">{{ detail }}</small>
+              <span v-if="parkingAvailability(marker)" class="smartcity-map__parking-bar" aria-hidden="true"
+                :style="{ '--parking-free': parkingAvailability(marker) }"></span>
             </span>
           </button>
         </li>
@@ -107,6 +109,8 @@ const mapError = ref(false)
 const fullscreenAvailable = ref(false)
 const isFullscreen = ref(false)
 const visibleMarkers = computed(() => filterLocations(props.markers, selected.value, props.searchable ? query.value : ''))
+const parkingAvailability = marker => parkingBars.value.get(marker.id)
+const parkingBars = computed(() => new Map(props.markers.map(marker => [marker.id, parkingFreeWidth(marker)])))
 const mobileLocationsVisible = computed(() =>
   showMobileLocations.value && !showMobileFilters.value && visibleMarkers.value.length > 0
 )
@@ -136,6 +140,13 @@ function toggleMobileFilters() {
   showMobileFilters.value = !showMobileFilters.value
 }
 
+function parkingFreeWidth(marker) {
+  const { available, capacity } = marker.parking ?? {}
+  if (marker.icon !== 'parking' || !Number.isInteger(available) || !Number.isInteger(capacity) ||
+      capacity <= 0 || available < 0 || available > capacity) return undefined
+  return `${available / capacity * 100}%`
+}
+
 function popupContent(marker) {
   const popup = document.createElement('div')
   const title = document.createElement('strong')
@@ -145,6 +156,14 @@ function popupContent(marker) {
     const line = document.createElement('div')
     line.textContent = text
     popup.append(line)
+  }
+  const freeWidth = parkingFreeWidth(marker)
+  if (freeWidth) {
+    const bar = document.createElement('span')
+    bar.className = 'smartcity-map__parking-bar'
+    bar.setAttribute('aria-hidden', 'true')
+    bar.style.setProperty('--parking-free', freeWidth)
+    popup.append(bar)
   }
   const directions = document.createElement('div')
   directions.className = 'smartcity-map__directions'
@@ -520,6 +539,16 @@ onUnmounted(() => {
   height: 15px;
   background: currentColor;
   clip-path: polygon(54% 8%, 12% 58%, 48% 58%, 43% 92%, 88% 42%, 52% 42%);
+}
+
+.smartcity-map__parking-bar,
+.smartcity-map :deep(.smartcity-map__parking-bar) {
+  display: block;
+  min-width: 5rem;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 5px;
+  background: linear-gradient(to right, #639922 var(--parking-free), #e24b4a var(--parking-free));
 }
 
 .smartcity-map :deep(.smartcity-map__directions) {
