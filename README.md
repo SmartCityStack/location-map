@@ -29,3 +29,5 @@ Vue 3.5 and Leaflet 1.9 are peer dependencies. Leaflet initializes after the com
 ## Development
 
 Run `npm ci` and `npm run build` from this repository. `npm pack` rebuilds and packages the compiled JavaScript and stylesheet for consumers.
+
+When installed from a Git commit, npm runs the same build through the `prepare` lifecycle script.
